@@ -1016,5 +1016,6 @@ export function d2ApiPlugin(): Plugin {
   return {
     name: 'd2-proposals-api',
     configureServer: attachMiddleware,
+    configurePreviewServer: attachMiddleware,
   };
 }
