@@ -1,0 +1,271 @@
+[
+  {
+    "id": "test-lanyard-888",
+    "code": "D2-2026-888",
+    "clientName": "test",
+    "clientPhone": "87611422",
+    "clientEmail": "diego151197@gmail.com",
+    "projectTitle": "Pedido Multi-Producto (2 artículos) · test",
+    "productId": "lanyard",
+    "productName": "2 artículos combinados",
+    "technique": "sublimacion",
+    "quantity": 125,
+    "unitPrice": 1785,
+    "totalPrice": 223175,
+    "description": "1) 100× Lanyard Full Color 2cm (Base Blanca · Sublimación) · Texto: \"d2\" (Archivo Black)\n2) 25× Gorra Trucker Personalizada (Blanco / Negro · Sublimación) · Texto: \"d2\" (Archivo Black)",
+    "specialRequest": false,
+    "status": "aprobado",
+    "designerNotes": "",
+    "estimatedDays": "5 a 7 días hábiles",
+    "clientPreviewUrl": "/uploads/preview-1796152156025-cfc9b0.png",
+    "clientUploadedArtUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22168%22%20fill%3D%22%230B0C0E%22%20stroke%3D%22%23FF4429%22%20stroke-width%3D%2212%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22144%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%208%22%20opacity%3D%220.5%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22216%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Arial%20Black%2C%20sans-serif%22%20font-size%3D%22118%22%20letter-spacing%3D%22-4%22%3ED2%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2292%22%20y%3D%22242%22%20width%3D%22216%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%23FF4429%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22262%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2215%22%20letter-spacing%3D%224%22%3EMARKETING%20GROUP%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22108%22%20text-anchor%3D%22middle%22%20fill%3D%22%2300A8E8%22%20font-family%3D%22monospace%22%20font-size%3D%2213%22%20letter-spacing%3D%224%22%3ESUBLIMACI%C3%93N%20%C2%B7%20DTF%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E",
+    "designSpec": {
+      "productId": "lanyard",
+      "productName": "Lanyard Full Color 2cm",
+      "technique": "sublimacion",
+      "colorHex": "#FFFFFF",
+      "colorName": "Base Blanca",
+      "isDarkBase": false,
+      "artworkUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22sun%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FF5B37%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FFB800%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22344%22%20height%3D%22344%22%20rx%3D%2228%22%20fill%3D%22%23101217%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22168%22%20r%3D%2288%22%20fill%3D%22url(%23sun)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M56%20266%20L168%20128%20L206%20164%20L242%20118%20L344%20266%20Z%22%20fill%3D%22%23101217%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M168%20128%20L194%20176%20L142%20188%20Z%22%20fill%3D%22%23F6F5F2%22%20opacity%3D%220.92%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M242%20118%20L272%20174%20L218%20178%20Z%22%20fill%3D%22%2300B4D8%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2256%22%20y%3D%22268%22%20width%3D%22288%22%20height%3D%224%22%20fill%3D%22%23FF5B37%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22314%22%20text-anchor%3D%22middle%22%20fill%3D%22%23F6F5F2%22%20font-family%3D%22Arial%20Black%2C%20sans-serif%22%20font-size%3D%2230%22%20letter-spacing%3D%226%22%3ECOSTA%20RICA%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22344%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FF5B37%22%20font-family%3D%22monospace%22%20font-size%3D%2214%22%20letter-spacing%3D%225%22%3ED2%20ATELIER%20%C2%B7%20EDITION%2026%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E",
+      "artworkFileName": "Volcán Arenal CR (Demo)",
+      "transform": {
+        "x": 0,
+        "y": -0.14,
+        "scale": 0.95,
+        "rotation": 0,
+        "removeWhiteBg": false,
+        "repeatPattern": true,
+        "fullWrapMode": false,
+        "lanyardView": "full",
+        "customText": "d2",
+        "customTextColor": "#FF4429",
+        "textX": 0.9206160800567383,
+        "textY": 0.2660120153952151,
+        "textSize": 33,
+        "textRotation": 0,
+        "textFont": "archivo",
+        "textTracking": 2,
+        "textUppercase": true,
+        "textOutline": false
+      }
+    },
+    "manualMockups": [],
+    "proforma": {
+      "number": "PRO-D2-364",
+      "validDays": "Vigencia 15 días",
+      "contactPerson": "test",
+      "city": "San José",
+      "paymentMethod": "50% adelanto · 50% contra entrega",
+      "discountPercent": 0,
+      "items": [
+        {
+          "id": "cart-1796152052995-1",
+          "description": "Lanyard Full Color 2cm (Base Blanca · Sublimación) · Texto: \"d2\" (Archivo Black)",
+          "quantity": 100,
+          "unitPrice": 1000,
+          "unitLabel": "Unidad",
+          "productId": "lanyard",
+          "previewUrl": "/uploads/item-0-1796152156027-f561eb.png",
+          "designSpec": {
+            "productId": "lanyard",
+            "productName": "Lanyard Full Color 2cm",
+            "technique": "sublimacion",
+            "colorHex": "#FFFFFF",
+            "colorName": "Base Blanca",
+            "isDarkBase": false,
+            "artworkUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%22sun%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FF5B37%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FFB800%22%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%20%20%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%22344%22%20height%3D%22344%22%20rx%3D%2228%22%20fill%3D%22%23101217%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22168%22%20r%3D%2288%22%20fill%3D%22url(%23sun)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M56%20266%20L168%20128%20L206%20164%20L242%20118%20L344%20266%20Z%22%20fill%3D%22%23101217%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M168%20128%20L194%20176%20L142%20188%20Z%22%20fill%3D%22%23F6F5F2%22%20opacity%3D%220.92%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M242%20118%20L272%20174%20L218%20178%20Z%22%20fill%3D%22%2300B4D8%22%20opacity%3D%220.9%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2256%22%20y%3D%22268%22%20width%3D%22288%22%20height%3D%224%22%20fill%3D%22%23FF5B37%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22314%22%20text-anchor%3D%22middle%22%20fill%3D%22%23F6F5F2%22%20font-family%3D%22Arial%20Black%2C%20sans-serif%22%20font-size%3D%2230%22%20letter-spacing%3D%226%22%3ECOSTA%20RICA%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22344%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FF5B37%22%20font-family%3D%22monospace%22%20font-size%3D%2214%22%20letter-spacing%3D%225%22%3ED2%20ATELIER%20%C2%B7%20EDITION%2026%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E",
+            "artworkFileName": "Volcán Arenal CR (Demo)",
+            "transform": {
+              "x": 0,
+              "y": -0.14,
+              "scale": 0.95,
+              "rotation": 0,
+              "removeWhiteBg": false,
+              "repeatPattern": true,
+              "fullWrapMode": false,
+              "lanyardView": "full",
+              "customText": "d2",
+              "customTextColor": "#FF4429",
+              "textX": 0.9206160800567383,
+              "textY": 0.2660120153952151,
+              "textSize": 33,
+              "textRotation": 0,
+              "textFont": "archivo",
+              "textTracking": 2,
+              "textUppercase": true,
+              "textOutline": false
+            }
+          }
+        },
+        {
+          "id": "cart-1796152106353-2",
+          "description": "Gorra Trucker Personalizada (Blanco / Negro · Sublimación) · Texto: \"d2\" (Archivo Black)",
+          "quantity": 25,
+          "unitPrice": 3900,
+          "unitLabel": "Unidad",
+          "productId": "gorra",
+          "previewUrl": "/uploads/item-1-1796152156029-82ce4c.png",
+          "designSpec": {
+            "productId": "gorra",
+            "productName": "Gorra Trucker Personalizada",
+            "technique": "sublimacion",
+            "colorHex": "#FFFFFF",
+            "colorName": "Blanco / Negro",
+            "isDarkBase": false,
+            "artworkUrl": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22168%22%20fill%3D%22%230B0C0E%22%20stroke%3D%22%23FF4429%22%20stroke-width%3D%2212%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22144%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%228%208%22%20opacity%3D%220.5%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22216%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Arial%20Black%2C%20sans-serif%22%20font-size%3D%22118%22%20letter-spacing%3D%22-4%22%3ED2%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2292%22%20y%3D%22242%22%20width%3D%22216%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%23FF4429%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22262%22%20text-anchor%3D%22middle%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22bold%22%20font-size%3D%2215%22%20letter-spacing%3D%224%22%3EMARKETING%20GROUP%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%22200%22%20y%3D%22108%22%20text-anchor%3D%22middle%22%20fill%3D%22%2300A8E8%22%20font-family%3D%22monospace%22%20font-size%3D%2213%22%20letter-spacing%3D%224%22%3ESUBLIMACI%C3%93N%20%C2%B7%20DTF%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E",
+            "artworkFileName": "D2 Emblem Pro (Demo)",
+            "transform": {
+              "x": -0.05373059993001643,
+              "y": -0.20425443399425453,
+              "scale": 1,
+              "rotation": 0,
+              "removeWhiteBg": false,
+              "repeatPattern": false,
+              "fullWrapMode": false,
+              "lanyardView": "full",
+              "customText": "d2",
+              "customTextColor": "#FF4429",
+              "textX": -0.05716288041791437,
+              "textY": 0.5827286859284085,
+              "textSize": 64,
+              "textRotation": 0,
+              "textFont": "archivo",
+              "textTracking": 2,
+              "textUppercase": true,
+              "textOutline": false
+            }
+          }
+        }
+      ],
+      "shippingCost": 0,
+      "includeIva": true,
+      "paymentTerms": "50% adelanto para iniciar producción (SINPE Móvil 7154-2038) · 50% contra entrega.",
+      "observations": "Cotización debe ser confirmada por representante autorizado o con OC adjunta. El cliente asume las comisiones bancarias. Vigencia 15 días de oferta. Precios pueden variar si se realizan cambios en la solicitud. Toda información aquí plasmada, creatividad y presupuestos aquí descritos son totalmente confidenciales y propiedad exclusiva de D2 Marketing Group.",
+      "accepted": true,
+      "acceptedAt": "2026-12-01T19:13:36.555Z",
+      "acceptedBy": "test"
+    },
+    "createdAt": "2026-12-01T19:09:16.021Z",
+    "updatedAt": "2026-12-01T22:05:11.853Z",
+    "clientFeedback": "Proforma PRO-D2-364 y montaje visual aprobados por test (₡223.175)."
+  },
+  {
+    "id": "congreso-asofaho-2026",
+    "code": "D2-2026-104",
+    "clientName": "ASOFAHO Costa Rica",
+    "clientPhone": "7154-2038",
+    "projectTitle": "Lanyards Oficiales IV Jornada Clínica",
+    "productId": "lanyard",
+    "productName": "Lanyard Full Color 2cm",
+    "technique": "sublimacion",
+    "quantity": 100,
+    "unitPrice": 1000,
+    "totalPrice": 100000,
+    "description": "Impresión doble cara en cinta satinada premium de 2cm, tono dorado terracota y azul marino con logo repetido, broche desmontable negro y gancho metálico giratorio.",
+    "specialRequest": true,
+    "status": "montaje_listo",
+    "designerNotes": "Ajustamos el contraste del dorado para que en sublimación sobre satín quede vibrante y legible a distancia. Se incluyó alineación simétrica en el broche desmontable.",
+    "estimatedDays": "3 a 4 días hábiles",
+    "manualMockups": [
+      {
+        "id": "m1",
+        "label": "Vista de Producción — Lote Completo",
+        "url": "/assets/showcase/lanyard-showcase.png"
+      },
+      {
+        "id": "m2",
+        "label": "Kit Corporativo de Referencia",
+        "url": "/assets/showcase/kit-corporativo.png"
+      }
+    ],
+    "createdAt": "2026-11-28T15:30:00.000Z",
+    "updatedAt": "2026-11-29T10:15:00.000Z",
+    "clientEmail": "eventos@asofaho.cr",
+    "proforma": {
+      "number": "PRO-D2-2026-104",
+      "validDays": "Vigencia 15 días",
+      "contactPerson": "Comité Organizador",
+      "city": "San José",
+      "paymentMethod": "50% adelanto · 50% contra entrega",
+      "discountPercent": 0,
+      "items": [
+        {
+          "id": "li-1",
+          "description": "Lanyards 2cm Full Color doble cara + broche negro + mosquetón",
+          "quantity": 100,
+          "unitPrice": 1000,
+          "unitLabel": "Unidad",
+          "previewUrl": "/assets/showcase/lanyard-showcase.png"
+        },
+        {
+          "id": "li-2",
+          "description": "Kit Taza 11oz + Gorra Trucker sublimada para expositores VIP",
+          "quantity": 15,
+          "unitPrice": 7500,
+          "unitLabel": "Unidad",
+          "previewUrl": "/assets/showcase/kit-corporativo.png"
+        }
+      ],
+      "shippingCost": 0,
+      "includeIva": true,
+      "paymentTerms": "50% adelanto para iniciar producción (SINPE Móvil 7154-2038) · 50% contra entrega.",
+      "observations": "Cotización debe ser confirmada por representante autorizado o con OC adjunta. El cliente asume las comisiones bancarias. Vigencia 15 días de oferta. Precios pueden variar si se realizan cambios en la solicitud. Toda información aquí plasmada, creatividad y presupuestos aquí descritos son totalmente confidenciales y propiedad exclusiva de D2 Marketing Group.",
+      "accepted": false
+    }
+  },
+  {
+    "id": "volcan-streetwear-dtf",
+    "code": "D2-2026-109",
+    "clientName": "Café & Surf Volcán",
+    "clientPhone": "8842-1190",
+    "projectTitle": "Colección Hoodies Edición Limitada DTF",
+    "productId": "sueta",
+    "productName": "Sueta Hoodie Heavyweight",
+    "technique": "dtf",
+    "quantity": 25,
+    "unitPrice": 14500,
+    "totalPrice": 362500,
+    "description": "Suetas negras 320gsm con arte espalda completa en DTF de alta opacidad, tacto suave y colores coral/cian. Requerimiento especial de ubicación 4cm bajo cuello.",
+    "specialRequest": true,
+    "status": "montaje_listo",
+    "designerNotes": "Montaje preparado en perfil de color CMYK+W para máxima intensidad sobre algodón negro. Lista para aprobar tallas y arrancar planchado.",
+    "estimatedDays": "5 días hábiles",
+    "manualMockups": [
+      {
+        "id": "m3",
+        "label": "Montaje Espalda — Estudio",
+        "url": "/assets/showcase/dtf-hoodie-showcase.png"
+      }
+    ],
+    "createdAt": "2026-11-29T18:20:00.000Z",
+    "updatedAt": "2026-11-30T09:40:00.000Z"
+  },
+  {
+    "id": "kit-bienvenida-prime",
+    "code": "D2-2026-112",
+    "clientName": "Estudio Creativo Pacífico",
+    "clientPhone": "8710-4402",
+    "projectTitle": "Welcome Kit Corporativo (Taza + Gorra + Lanyard)",
+    "productId": "taza",
+    "productName": "Taza Cerámica 11oz + Kit",
+    "technique": "sublimacion",
+    "quantity": 40,
+    "unitPrice": 8900,
+    "totalPrice": 356000,
+    "description": "Kit de bienvenida para nuevos ingresos: taza cerámica 11oz sublimada, gorra trucker minimalista y lanyard con mosquetón plateado.",
+    "specialRequest": true,
+    "status": "aprobado",
+    "designerNotes": "Propuesta unificada en paleta monocromática cálida con acabado de empaque listo para entrega en San José y Guanacaste.",
+    "estimatedDays": "4 a 5 días hábiles",
+    "manualMockups": [
+      {
+        "id": "m4",
+        "label": "Propuesta Integral del Kit",
+        "url": "/assets/showcase/kit-corporativo.png"
+      }
+    ],
+    "clientFeedback": "¡Nos encantó la composición! Aprobado para iniciar producción.",
+    "createdAt": "2026-11-27T11:00:00.000Z",
+    "updatedAt": "2026-11-30T11:05:00.000Z"
+  }
+]

@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --studio-bg: #f6f5f2;
+    --studio-surface: #ffffff;
+    --studio-ink: #0b0c0e;
+    --studio-muted: #666870;
+    --studio-border: #e4e2dc;
+    --accent-heat: #ff4429;
+    --accent-cyan: #00a8e8;
+    --accent-dtf: #6d28d9;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    background-color: var(--studio-bg);
+    color: var(--studio-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Architectural dark graphite fluted studio wall (high-contrast gallery so both white & dark products pop!) */
+.studio-fluted-wall {
+  background-color: #1c1f26;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 50% 42%, rgba(74, 82, 98, 0.42) 0%, rgba(28, 31, 38, 0.25) 55%, rgba(11, 12, 16, 0.78) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.065) 0px,
+      rgba(255, 255, 255, 0.065) 2px,
+      rgba(16, 18, 23, 0.34) 2px,
+      rgba(10, 11, 15, 0.42) 11px,
+      rgba(255, 255, 255, 0.085) 11px,
+      rgba(255, 255, 255, 0.085) 14px
+    );
+}
+
+/* Brushed satin steel hanging rail */
+.chrome-rail-bar {
+  background: linear-gradient(
+    180deg,
+    #f9fafb 0%,
+    #ffffff 18%,
+    #cfd2d8 42%,
+    #7e838c 68%,
+    #b7bcc4 88%,
+    #eef0f2 100%
+  );
+  box-shadow:
+    0 8px 18px -4px rgba(11, 12, 14, 0.22),
+    0 2px 4px rgba(11, 12, 14, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.chrome-vertical-rod {
+  background: linear-gradient(
+    90deg,
+    #9ca1aa 0%,
+    #f5f6f8 32%,
+    #ffffff 48%,
+    #8c929c 78%,
+    #d8dce2 100%
+  );
+  box-shadow: 2px 0 8px rgba(11, 12, 14, 0.12);
+}
+
+/* Subtle pendulum settle when an item centers on the rack */
+@keyframes hangerSettle {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(2.2deg);
+  }
+  55% {
+    transform: rotate(-1.3deg);
+  }
+  80% {
+    transform: rotate(0.5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-hanger-settle {
+  transform-origin: top center;
+  animation: hangerSettle 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle studio grid for customizer stage */
+.studio-stage-grid {
+  background-color: #faf9f7;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.95) 0%, rgba(242, 240, 235, 0.7) 75%),
+    radial-gradient(#d5d2ca 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+}
+
+.studio-stage-dark {
+  background-color: #141518;
+  background-image:
+    radial-gradient(circle at 50% 30%, rgba(44, 47, 56, 0.9) 0%, rgba(16, 17, 20, 1) 75%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
