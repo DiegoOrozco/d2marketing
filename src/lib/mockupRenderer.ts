@@ -1024,21 +1024,6 @@ export async function renderProductMockup(params: {
     ctx.fillStyle = gloss;
     ctx.fillRect(drawX + drawW * 0.19, drawY + drawH * 0.22, drawW * 0.5, drawH * 0.63);
     ctx.restore();
-  } else if (product.id === 'botella') {
-    // Subtle satin powder-coat cylindrical studio sheen over artwork
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(drawX + drawW * 0.29, drawY + drawH * 0.175, drawW * 0.42, drawH * 0.68);
-    ctx.clip();
-    const sheen = ctx.createLinearGradient(drawX + drawW * 0.30, 0, drawX + drawW * 0.70, 0);
-    sheen.addColorStop(0, 'rgba(0,0,0,0.16)');
-    sheen.addColorStop(0.24, 'rgba(255,255,255,0.22)');
-    sheen.addColorStop(0.50, 'rgba(255,255,255,0.03)');
-    sheen.addColorStop(0.84, 'rgba(0,0,0,0.12)');
-    sheen.addColorStop(1, 'rgba(0,0,0,0.22)');
-    ctx.fillStyle = sheen;
-    ctx.fillRect(drawX + drawW * 0.29, drawY + drawH * 0.175, drawW * 0.42, drawH * 0.68);
-    ctx.restore();
   } else if (product.id === 'mini-lanyard') {
     // Subtle satin weave sheen & stitch texture across the entire stitched strap (NO rivet button!)
     ctx.save();
