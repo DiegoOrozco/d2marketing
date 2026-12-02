@@ -261,7 +261,9 @@ export async function renderProductMockup(params: {
     tctx.globalCompositeOperation = 'source-atop';
 
     if (product.id === 'camiseta' || product.id === 'sueta' || product.id === 'polo') {
-      const startY = drawY + drawH * (product.id === 'sueta' ? 0.115 : 0.185);
+      const startY =
+        drawY +
+        drawH * (product.id === 'sueta' ? 0.115 : product.id === 'polo' ? 0.148 : 0.185);
       tctx.fillStyle = color.hex;
       tctx.globalAlpha = color.tintOpacity ?? 0.82;
       tctx.fillRect(drawX, startY, drawW, drawH - (startY - drawY));
@@ -947,9 +949,11 @@ export async function renderProductMockup(params: {
     const hangerCutoffY =
       product.id === 'camiseta'
         ? drawY + drawH * 0.205
-        : product.id === 'sueta'
-          ? drawY + drawH * 0.22
-          : drawY;
+        : product.id === 'polo'
+          ? drawY + drawH * 0.23
+          : product.id === 'sueta'
+            ? drawY + drawH * 0.22
+            : drawY;
 
     actx.save();
     actx.beginPath();

@@ -193,7 +193,7 @@ const CarouselProductPiece: React.FC<{
       return (
         <div
           className="pointer-events-none absolute flex items-center justify-center"
-          style={{ left: '54%', top: '31%', width: '13%', height: '13%' }}
+          style={{ left: '55%', top: '32.5%', width: '13%', height: '13%' }}
         >
           <img
             src={displayArtUrl}

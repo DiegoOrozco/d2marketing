@@ -922,50 +922,155 @@ export function buildTailored3DGarment(
     });
   }
 
-  // 3. Polo Waffit Extras: 3D Folded Ribbed Collar + Front Button Placket + 2 Tonal Buttons!
+  // 3. Polo Waffit Extras: Structured Turn-Down Folded Polo Collar + Grey Waffit Contrast Trim on Collar & Cuffs + Grey Inner V-Placket + Tonal Buttons!
   if (isPolo && !isHoodie) {
     const collarMat = new THREE.MeshStandardMaterial({
-      color: fabricColor.clone().multiplyScalar(0.95),
-      roughness: 0.88,
+      color: fabricColor,
+      roughness: 0.86,
       metalness: 0.0,
+      envMapIntensity: 0.26,
+      side: THREE.DoubleSide,
+    });
+    // Authentic Unicrese Polo Waffit grey contrast rib trim (collar outer edge, sleeve cuffs & inner placket!)
+    const greyRibMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#7B8089'),
+      roughness: 0.88,
+      metalness: 0.02,
       envMapIntensity: 0.24,
+      side: THREE.DoubleSide,
     });
+    // Tonal buttons matching exact shirt fabric color ("Botones de calidad del mismo tono de la tela")
     const buttonMat = new THREE.MeshStandardMaterial({
-      color: color.isDark ? 0x262930 : 0xdadce0,
-      roughness: 0.35,
-      metalness: 0.15,
+      color: fabricColor.clone().multiplyScalar(0.92),
+      roughness: 0.28,
+      metalness: 0.08,
+      envMapIntensity: 0.45,
     });
 
-    // Folded polo collar wrapping around the neckline
-    const collarPts: THREE.Vector3[] = [];
-    for (let i = 0; i <= 28; i++) {
-      const t = i / 28;
-      const ang = -Math.PI * 0.86 + t * Math.PI * 1.72; // leaves front V-opening at placket
-      const rx = 0.44 * Math.sin(ang);
-      const rz = 0.30 * Math.cos(ang);
-      const ry = 1.04 + 0.20 * (1 - Math.cos(ang)) * 0.5;
-      collarPts.push(new THREE.Vector3(rx, ry, rz));
-    }
-    const collarGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(collarPts), 40, 0.068, 12, false);
-    collarGeo.scale(1, 1.35, 1);
-    const collarMesh = new THREE.Mesh(collarGeo, collarMat);
-    collarMesh.castShadow = true;
-    group.add(collarMesh);
+    // A) Sculpted 3D Turn-Down Polo Collar Mesh (wraps from front-right V-opening -> right shoulder -> back -> left shoulder -> front-left V-opening!)
+    const segU = 56;
+    const segV = 4; // 0=neck base, 1=upper stand crest, 2=mid outer fold, 3=outer pointed lapel edge, 4=grey rib border!
+    const colPos: number[] = [];
+    const colIdx: number[] = [];
+    const bodyFaces: number[] = [];
+    const trimFaces: number[] = [];
 
-    // Front vertical button placket
-    const placketGeo = new THREE.BoxGeometry(0.14, 0.42, 0.04);
+    for (let i = 0; i <= segU; i++) {
+      const u = i / segU;
+      // ang=0 is +Z (FRONT); wrap from +0.20 rad around back (PI) to 2*PI - 0.20 rad so the V-neck opens cleanly IN FRONT!
+      const ang = 0.20 + u * (Math.PI * 2 - 0.40);
+      const sx = Math.sin(ang);
+      const cz = Math.cos(ang);
+      const backFactor = (1 - cz) * 0.5; // 0 at front tips, 1 at center back
+      const endFlare = Math.pow(Math.max(0, cz), 1.6); // flares pointed collar tips forward/outward at front!
+
+      // Base neck ring point matching garment neckline
+      const bx = 0.43 * sx;
+      const bz = 0.285 * cz;
+      const by = 0.96 + 0.30 * backFactor;
+
+      // Stand crest (rises smoothly around neck)
+      const cx = 0.445 * sx;
+      const czz = 0.295 * cz;
+      const cy = by + 0.13 + 0.03 * backFactor;
+
+      // Outer folded lapel width & drop (wider pointed tips in front, tailored fold in back)
+      const drop = 0.17 + 0.06 * endFlare;
+      const flareOut = 0.13 + 0.09 * endFlare;
+      const ox = bx + sx * flareOut + (i < segU / 2 ? 1 : -1) * 0.04 * endFlare;
+      const oz = bz + cz * (0.09 + 0.08 * endFlare);
+      const oy = cy - drop;
+
+      const pts = [
+        [bx, by, bz],
+        [cx, cy, czz],
+        [(cx + ox) * 0.5 + sx * 0.015, (cy + oy) * 0.5 + 0.02, (czz + oz) * 0.5],
+        [ox * 0.965 + cx * 0.035, oy + 0.018, oz * 0.965 + czz * 0.035],
+        [ox, oy, oz],
+      ];
+      for (const p of pts) {
+        colPos.push(p[0], p[1], p[2]);
+      }
+    }
+
+    const stride = segV + 1;
+    for (let i = 0; i < segU; i++) {
+      for (let j = 0; j < segV; j++) {
+        const a = i * stride + j;
+        const b = (i + 1) * stride + j;
+        const c = (i + 1) * stride + (j + 1);
+        const d = i * stride + (j + 1);
+        if (j === segV - 1) {
+          // Outer edge strip = signature grey Waffit contrast rib tipping!
+          trimFaces.push(a, b, c, a, c, d);
+        } else {
+          bodyFaces.push(a, b, c, a, c, d);
+        }
+      }
+    }
+    colIdx.push(...bodyFaces, ...trimFaces);
+    const colGeo = new THREE.BufferGeometry();
+    colGeo.setAttribute('position', new THREE.Float32BufferAttribute(colPos, 3));
+    colGeo.setIndex(colIdx);
+    colGeo.clearGroups();
+    colGeo.addGroup(0, bodyFaces.length, 0);
+    colGeo.addGroup(bodyFaces.length, trimFaces.length, 1);
+    colGeo.computeVertexNormals();
+    const colMesh = new THREE.Mesh(colGeo, [collarMat, greyRibMat]);
+    colMesh.castShadow = true;
+    colMesh.receiveShadow = true;
+    group.add(colMesh);
+
+    // B) Grey Waffit Inner Back-Neck Tape & Open V-Placket Contrast Trim
+    const innerPlacketGeo = new THREE.BoxGeometry(0.11, 0.24, 0.026);
+    const innerPlacket = new THREE.Mesh(innerPlacketGeo, greyRibMat);
+    innerPlacket.position.set(0.038, 0.87, 0.335);
+    innerPlacket.rotation.z = -0.22;
+    innerPlacket.rotation.x = -0.18;
+    group.add(innerPlacket);
+
+    // C) Front Vertical Button Placket (matching shirt color with subtle grey left piping!)
+    const placketGeo = new THREE.BoxGeometry(0.125, 0.42, 0.032);
     const placketMesh = new THREE.Mesh(placketGeo, collarMat);
-    placketMesh.position.set(0, 0.78, 0.365);
-    placketMesh.rotation.x = -0.14;
+    placketMesh.position.set(0, 0.69, 0.395);
+    placketMesh.rotation.x = -0.13;
     placketMesh.castShadow = true;
     group.add(placketMesh);
 
-    // 2 tonal polo buttons
-    [0.86, 0.72].forEach((by) => {
-      const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.016, 16), buttonMat);
-      btn.rotation.x = Math.PI / 2 - 0.14;
-      btn.position.set(0, by, 0.388 - (0.86 - by) * 0.12);
+    const placketEdge = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.42, 0.034), greyRibMat);
+    placketEdge.position.set(-0.062, 0.69, 0.395);
+    placketEdge.rotation.x = -0.13;
+    group.add(placketEdge);
+
+    // D) 2 Glossy Tonal Polo Buttons (matching fabric color!)
+    [0.79, 0.63].forEach((by) => {
+      const bz = 0.398 + (0.79 - by) * 0.13;
+      const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.014, 20), buttonMat);
+      btn.rotation.x = Math.PI / 2 - 0.13;
+      btn.position.set(0, by, bz + 0.016);
       group.add(btn);
+    });
+
+    // E) Signature Grey Waffit Contrast Rib Bands around BOTH Short-Sleeve Cuffs!
+    ([-1, 1] as const).forEach((side) => {
+      const cx = side * 1.44;
+      const cy = 0.16;
+      const cz = 0.01;
+      const upx = 0.84 * side;
+      const upy = 0.54;
+      const cuffPts: THREE.Vector3[] = [];
+      for (let k = 0; k <= 24; k++) {
+        const th = (k / 24) * Math.PI * 2;
+        const cu = Math.cos(th);
+        const cs = Math.sin(th);
+        cuffPts.push(new THREE.Vector3(cx + upx * cu * 0.242, cy + upy * cu * 0.242, cz + cs * 0.222));
+      }
+      const cuffRing = new THREE.Mesh(
+        new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cuffPts, true), 36, 0.022, 10, true),
+        greyRibMat
+      );
+      cuffRing.castShadow = true;
+      group.add(cuffRing);
     });
   }
 
