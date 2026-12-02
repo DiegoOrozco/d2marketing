@@ -83,6 +83,10 @@ const SUBLIMATION_LIGHT_PALETTES: Record<string, ProductColorOption[]> = {
     { id: 'sub-sky', name: 'Celeste Pastel', hex: '#DCEBF5', tintOpacity: 0.36 },
     { id: 'sub-blush', name: 'Rosa Pastel', hex: '#F5E2E6', tintOpacity: 0.34 },
   ],
+  polo: [
+    { id: 'white', name: 'Blanco', hex: '#FFFFFF', tintOpacity: 0 },
+    { id: 'pink', name: 'Rosado', hex: '#E8B8C8', tintOpacity: 0.65 },
+  ],
   sueta: [
     { id: 'sub-snow', name: 'Blanco Nieve', hex: '#F6F5F2', tintOpacity: 0.06 },
     { id: 'oat', name: 'Hueso / Crudo', hex: '#DFD8CA', tintOpacity: 0.14 },
@@ -675,7 +679,8 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
 
   const isLanyardType = product.id === 'lanyard' || product.id === 'mini-lanyard';
   const supportsFullWrap = isLanyardType || product.id === 'taza' || product.id === 'botella';
-  const isGarmentType = product.id === 'camiseta' || product.id === 'sueta';
+  const isGarmentType =
+    product.id === 'camiseta' || product.id === 'sueta' || product.id === 'polo';
   const hasText = Boolean(transform.customText.trim());
   const visibleFonts =
     fontFilter === 'all' ? TEXT_FONTS : TEXT_FONTS.filter((f) => f.group === fontFilter);

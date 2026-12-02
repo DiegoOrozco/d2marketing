@@ -1298,7 +1298,7 @@ export const Product3DViewer: React.FC<Product3DViewerProps> = ({
   const modelGroupRef = useRef<THREE.Group | null>(null);
   const activeTexturesRef = useRef<THREE.CanvasTexture[]>([]);
   const shadowPlaneRef = useRef<THREE.Mesh | null>(null);
-  const isGarment = product.id === 'camiseta' || product.id === 'sueta';
+  const isGarment = product.id === 'camiseta' || product.id === 'sueta' || product.id === 'polo';
 
   // Initialize Three.js Studio Scene once
   useEffect(() => {
@@ -1471,7 +1471,8 @@ export const Product3DViewer: React.FC<Product3DViewerProps> = ({
       const scene = sceneRef.current;
       if (!scene) return;
 
-      const isGarmentProduct = product.id === 'camiseta' || product.id === 'sueta';
+      const isGarmentProduct =
+        product.id === 'camiseta' || product.id === 'sueta' || product.id === 'polo';
       let nextGroup: THREE.Group;
       let nextTextures: THREE.CanvasTexture[] = [];
 
@@ -1493,7 +1494,8 @@ export const Product3DViewer: React.FC<Product3DViewerProps> = ({
           color,
           product.id === 'sueta',
           leftTex,
-          rightTex
+          rightTex,
+          product.id === 'polo'
         );
       } else {
         const texCanvas = await buildProduct3DTexture({

@@ -759,7 +759,8 @@ export function buildTailored3DGarment(
   color: ProductColorOption,
   isHoodie: boolean,
   leftSleeveTex?: THREE.CanvasTexture,
-  rightSleeveTex?: THREE.CanvasTexture
+  rightSleeveTex?: THREE.CanvasTexture,
+  isPolo = false
 ): THREE.Group {
   const group = new THREE.Group();
 
@@ -918,6 +919,53 @@ export function buildTailored3DGarment(
         new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(slitPts), 20, 0.012, 6, false), slitMat),
         new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(weltPts), 20, 0.009, 6, false), stitchMat)
       );
+    });
+  }
+
+  // 3. Polo Waffit Extras: 3D Folded Ribbed Collar + Front Button Placket + 2 Tonal Buttons!
+  if (isPolo && !isHoodie) {
+    const collarMat = new THREE.MeshStandardMaterial({
+      color: fabricColor.clone().multiplyScalar(0.95),
+      roughness: 0.88,
+      metalness: 0.0,
+      envMapIntensity: 0.24,
+    });
+    const buttonMat = new THREE.MeshStandardMaterial({
+      color: color.isDark ? 0x262930 : 0xdadce0,
+      roughness: 0.35,
+      metalness: 0.15,
+    });
+
+    // Folded polo collar wrapping around the neckline
+    const collarPts: THREE.Vector3[] = [];
+    for (let i = 0; i <= 28; i++) {
+      const t = i / 28;
+      const ang = -Math.PI * 0.86 + t * Math.PI * 1.72; // leaves front V-opening at placket
+      const rx = 0.44 * Math.sin(ang);
+      const rz = 0.30 * Math.cos(ang);
+      const ry = 1.04 + 0.20 * (1 - Math.cos(ang)) * 0.5;
+      collarPts.push(new THREE.Vector3(rx, ry, rz));
+    }
+    const collarGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(collarPts), 40, 0.068, 12, false);
+    collarGeo.scale(1, 1.35, 1);
+    const collarMesh = new THREE.Mesh(collarGeo, collarMat);
+    collarMesh.castShadow = true;
+    group.add(collarMesh);
+
+    // Front vertical button placket
+    const placketGeo = new THREE.BoxGeometry(0.14, 0.42, 0.04);
+    const placketMesh = new THREE.Mesh(placketGeo, collarMat);
+    placketMesh.position.set(0, 0.78, 0.365);
+    placketMesh.rotation.x = -0.14;
+    placketMesh.castShadow = true;
+    group.add(placketMesh);
+
+    // 2 tonal polo buttons
+    [0.86, 0.72].forEach((by) => {
+      const btn = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.016, 16), buttonMat);
+      btn.rotation.x = Math.PI / 2 - 0.14;
+      btn.position.set(0, by, 0.388 - (0.86 - by) * 0.12);
+      group.add(btn);
     });
   }
 
