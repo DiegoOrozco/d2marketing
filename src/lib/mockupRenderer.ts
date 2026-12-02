@@ -260,8 +260,8 @@ export async function renderProductMockup(params: {
     tctx.drawImage(baseImg, drawX, drawY, drawW, drawH);
     tctx.globalCompositeOperation = 'source-atop';
 
-    if (product.id === 'camiseta' || product.id === 'sueta') {
-      const startY = drawY + drawH * (product.id === 'camiseta' ? 0.185 : 0.115);
+    if (product.id === 'camiseta' || product.id === 'sueta' || product.id === 'polo') {
+      const startY = drawY + drawH * (product.id === 'sueta' ? 0.115 : 0.185);
       tctx.fillStyle = color.hex;
       tctx.globalAlpha = color.tintOpacity ?? 0.82;
       tctx.fillRect(drawX, startY, drawW, drawH - (startY - drawY));
@@ -324,6 +324,31 @@ export async function renderProductMockup(params: {
     bctx.save();
     bctx.globalCompositeOperation = 'multiply';
     bctx.drawImage(tintLayer, 0, 0);
+    bctx.restore();
+  }
+
+  // Draw crisp Polo collar + 2-button placket in 2D so Polo Waffit is clearly distinct from Crew-Neck Camiseta
+  if (product.id === 'polo') {
+    bctx.save();
+    const px = drawX + drawW * 0.5;
+    const py = drawY + drawH * 0.225;
+    const pw = drawW * 0.044;
+    const ph = drawH * 0.125;
+    bctx.fillStyle = color.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.045)';
+    bctx.strokeStyle = color.isDark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.18)';
+    bctx.lineWidth = 1.5;
+    bctx.beginPath();
+    bctx.roundRect(px - pw / 2, py, pw, ph, 3);
+    bctx.fill();
+    bctx.stroke();
+
+    // 2 tonal polo buttons
+    [0.36, 0.72].forEach((f) => {
+      bctx.beginPath();
+      bctx.arc(px, py + ph * f, Math.max(2.5, pw * 0.18), 0, Math.PI * 2);
+      bctx.fillStyle = color.isDark ? 'rgba(255,255,255,0.55)' : 'rgba(30,32,38,0.55)';
+      bctx.fill();
+    });
     bctx.restore();
   }
 
