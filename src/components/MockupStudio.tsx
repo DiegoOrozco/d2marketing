@@ -1794,7 +1794,7 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
               <p className="mb-2 text-[11px] font-semibold text-[#5E6068]">
                 O probá con un diseño de muestra D2:
               </p>
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 {SAMPLE_ART_PRESETS.map((preset) => {
                   const selected = artworkUrl === preset.dataUrl;
                   const isLightLogo = preset.id === 'd2-official-white';

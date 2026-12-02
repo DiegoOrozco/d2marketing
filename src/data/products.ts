@@ -448,42 +448,4 @@ export const SAMPLE_ART_PRESETS: SampleArtPreset[] = [
     category: 'Prendas Oscuras',
     dataUrl: '/assets/brand/d2-logo-white.png?v=2',
   },
-  {
-    id: 'volcan',
-    name: 'Volcán Arenal CR',
-    category: 'Streetwear DTF',
-    dataUrl: svgToDataUrl(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-        <defs>
-          <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FF5B37"/>
-            <stop offset="100%" stop-color="#FFB800"/>
-          </linearGradient>
-        </defs>
-        <rect x="28" y="28" width="344" height="344" rx="28" fill="#101217"/>
-        <circle cx="200" cy="168" r="88" fill="url(#sun)"/>
-        <path d="M56 266 L168 128 L206 164 L242 118 L344 266 Z" fill="#101217"/>
-        <path d="M168 128 L194 176 L142 188 Z" fill="#F6F5F2" opacity="0.92"/>
-        <path d="M242 118 L272 174 L218 178 Z" fill="#00B4D8" opacity="0.9"/>
-        <rect x="56" y="268" width="288" height="4" fill="#FF5B37"/>
-        <text x="200" y="314" text-anchor="middle" fill="#F6F5F2" font-family="Arial Black, sans-serif" font-size="30" letter-spacing="6">COSTA RICA</text>
-        <text x="200" y="344" text-anchor="middle" fill="#FF5B37" font-family="monospace" font-size="14" letter-spacing="5">D2 ATELIER · EDITION 26</text>
-      </svg>
-    `),
-  },
-  {
-    id: 'cafe',
-    name: 'Café Pacífico',
-    category: 'Emprendimiento',
-    dataUrl: svgToDataUrl(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320">
-        <path d="M40 60 Q200 22 360 60 L345 110 Q200 78 55 110 Z" fill="#1F4A38"/>
-        <text x="200" y="88" text-anchor="middle" fill="#F5EFE6" font-family="Georgia, serif" font-weight="bold" font-size="28" letter-spacing="4">CAFÉ PACÍFICO</text>
-        <circle cx="200" cy="172" r="56" fill="#C98A4B"/>
-        <path d="M180 140 Q210 172 180 204 M220 140 Q190 172 220 204" stroke="#1F4A38" stroke-width="7" fill="none" stroke-linecap="round"/>
-        <text x="200" y="264" text-anchor="middle" fill="#1F4A38" font-family="Arial Black, sans-serif" font-size="24" letter-spacing="5">ORIGEN ARTESANAL</text>
-        <text x="200" y="292" text-anchor="middle" fill="#7D5A38" font-family="monospace" font-size="13" letter-spacing="3">GUANACASTE · COSTA RICA</text>
-      </svg>
-    `),
-  },
 ];
