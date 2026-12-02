@@ -191,28 +191,17 @@ const CarouselProductPiece: React.FC<{
 
     if (product.id === 'polo') {
       return (
-        <>
-          {/* Crisp Polo Placket + 2 Buttons */}
-          <div
-            className="pointer-events-none absolute left-1/2 -translate-x-1/2 rounded-b-sm border border-black/15 bg-[#F4F3EF]/95 shadow-sm"
-            style={{ top: '21.5%', width: '4.2%', height: '13%' }}
-          >
-            <span className="mx-auto mt-2 block h-1.5 w-1.5 rounded-full bg-[#3A3D45]/75" />
-            <span className="mx-auto mt-2.5 block h-1.5 w-1.5 rounded-full bg-[#3A3D45]/75" />
-          </div>
-          {/* Official D2 Chest Crest (Escudo) */}
-          <div
-            className="pointer-events-none absolute flex items-center justify-center"
-            style={{ left: '54%', top: '31%', width: '13%', height: '13%' }}
-          >
-            <img
-              src={displayArtUrl}
-              alt="D2 Marketing Group en Polo Waffit"
-              className="max-h-full max-w-full object-contain"
-              style={{ mixBlendMode: 'multiply', opacity: 0.94 }}
-            />
-          </div>
-        </>
+        <div
+          className="pointer-events-none absolute flex items-center justify-center"
+          style={{ left: '54%', top: '31%', width: '13%', height: '13%' }}
+        >
+          <img
+            src={displayArtUrl}
+            alt="D2 Marketing Group en Polo Waffit"
+            className="max-h-full max-w-full object-contain"
+            style={{ mixBlendMode: 'multiply', opacity: 0.94 }}
+          />
+        </div>
       );
     }
 

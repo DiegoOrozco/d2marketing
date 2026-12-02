@@ -204,7 +204,7 @@ export const PRODUCTS: ProductSpec[] = [
     description:
       'Camiseta tipo Polo Waffit 100% poliéster transpirable con cuello tejido y aletilla de botones. Disponible en corte Caballero y Dama (tallas S a XL).',
     specs: ['100% Poliéster Waffit', 'Corte Caballero y Dama (S–XL)', 'Cuello polo con botones'],
-    frontImage: '/assets/products/shirt-blank.png',
+    frontImage: '/assets/products/polo-waffit-blank.png',
     sideImage: '/assets/products/shirt-side.png',
     supportedTechniques: ['dtf', 'sublimacion'],
     defaultTechnique: 'dtf',
