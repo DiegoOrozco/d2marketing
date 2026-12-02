@@ -216,32 +216,51 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
     }));
   }, [selectedProductId, catalog]);
 
-  // Sublimation on garments/caps ONLY works on white or very light pastel bases (lanyards & mugs sublimate full-bleed onto white satin/ceramic)
+  // Sublimation on garments/army-caps ONLY works on white or very light pastel bases (Gorra de Malla has white front so all mesh colors sublimate!)
   const isSublimationLightOnly =
-    technique === 'sublimacion' && product.supportedTechniques.includes('dtf');
+    technique === 'sublimacion' &&
+    product.supportedTechniques.includes('dtf') &&
+    !(product.id === 'gorra' && transform.capStyle !== 'army');
 
-  const availableColors: ProductColorOption[] = React.useMemo(() => {
-    if (product.id === 'gorra') {
-      if (transform.capStyle === 'army') {
-        return isSublimationLightOnly ? [ARMY_CAP_COLORS[0]] : ARMY_CAP_COLORS;
+  const getPaletteForState = React.useCallback(
+    (
+      prod: ProductSpec,
+      subLightOnly: boolean,
+      cStyle?: 'malla' | 'army',
+      bStyle?: BottleModelId
+    ): ProductColorOption[] => {
+      if (prod.id === 'gorra') {
+        if (cStyle === 'army') {
+          return subLightOnly ? [ARMY_CAP_COLORS[0]] : ARMY_CAP_COLORS;
+        }
+        return TRUCKER_MESH_COLORS;
       }
-      // Gorra de Malla: front panel is ALWAYS white, so all mesh colors work with Sublimación & DTF!
-      return TRUCKER_MESH_COLORS;
-    }
-    if (product.id === 'botella') {
-      const model =
-        BOTTLE_MODELS.find((m) => m.id === (transform.tumblerStyle || '30oz')) || BOTTLE_MODELS[0];
-      if (!isSublimationLightOnly) return model.colors;
-      const lightOnly = model.colors.filter((c) => !c.isDark);
-      return lightOnly.length > 0 ? lightOnly : [model.colors[0]];
-    }
-    if (!isSublimationLightOnly) return product.colors;
-    if (SUBLIMATION_LIGHT_PALETTES[product.id]) {
-      return SUBLIMATION_LIGHT_PALETTES[product.id];
-    }
-    const lightOnly = product.colors.filter((c) => !c.isDark);
-    return lightOnly.length > 0 ? lightOnly : [product.colors[0]];
-  }, [isSublimationLightOnly, product, transform.tumblerStyle]);
+      if (prod.id === 'botella') {
+        const model = BOTTLE_MODELS.find((m) => m.id === (bStyle || '30oz')) || BOTTLE_MODELS[0];
+        if (!subLightOnly) return model.colors;
+        const lightOnly = model.colors.filter((c) => !c.isDark);
+        return lightOnly.length > 0 ? lightOnly : [model.colors[0]];
+      }
+      if (!subLightOnly) return prod.colors;
+      if (SUBLIMATION_LIGHT_PALETTES[prod.id]) {
+        return SUBLIMATION_LIGHT_PALETTES[prod.id];
+      }
+      const lightOnly = prod.colors.filter((c) => !c.isDark);
+      return lightOnly.length > 0 ? lightOnly : [prod.colors[0]];
+    },
+    []
+  );
+
+  const availableColors: ProductColorOption[] = React.useMemo(
+    () =>
+      getPaletteForState(
+        product,
+        isSublimationLightOnly,
+        transform.capStyle,
+        transform.tumblerStyle
+      ),
+    [getPaletteForState, product, isSublimationLightOnly, transform.capStyle, transform.tumblerStyle]
+  );
 
   const activeColor =
     availableColors.find((c) => c.id === colorId) || availableColors[0] || product.colors[0];
@@ -249,13 +268,15 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
   const handleSelectTechnique = (nextTech: TechniqueId) => {
     setTechnique(nextTech);
     const nextIsSubLight =
-      nextTech === 'sublimacion' && product.supportedTechniques.includes('dtf');
-    const nextPalette = nextIsSubLight
-      ? SUBLIMATION_LIGHT_PALETTES[product.id] ||
-        (product.colors.filter((c) => !c.isDark).length > 0
-          ? product.colors.filter((c) => !c.isDark)
-          : [product.colors[0]])
-      : product.colors;
+      nextTech === 'sublimacion' &&
+      product.supportedTechniques.includes('dtf') &&
+      !(product.id === 'gorra' && transform.capStyle !== 'army');
+    const nextPalette = getPaletteForState(
+      product,
+      nextIsSubLight,
+      transform.capStyle,
+      transform.tumblerStyle
+    );
 
     const currentStillValid = nextPalette.some((c) => c.id === colorId);
     if (!currentStillValid) {
@@ -1474,9 +1495,11 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
                             ...prev,
                             capStyle: opt.id,
                           }));
+                          const nextSubLight =
+                            technique === 'sublimacion' && opt.id === 'army';
                           const nextPool =
                             opt.id === 'army'
-                              ? isSublimationLightOnly
+                              ? nextSubLight
                                 ? [ARMY_CAP_COLORS[0]]
                                 : ARMY_CAP_COLORS
                               : TRUCKER_MESH_COLORS;

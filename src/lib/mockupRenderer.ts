@@ -284,7 +284,8 @@ export async function renderProductMockup(params: {
     } else if (product.id === 'gorra') {
       // Army cap is solid structured cotton twill ALL AROUND (crown + sides + visor!)
       tctx.fillStyle = color.hex;
-      tctx.globalAlpha = color.tintOpacity ?? 0.9;
+      tctx.globalAlpha =
+        color.tintOpacity && color.tintOpacity > 0 ? color.tintOpacity : 0.88;
       tctx.fillRect(drawX, drawY, drawW, drawH);
     } else if (product.id === 'taza' && color.id.startsWith('magic')) {
       tctx.fillStyle = color.hex;
