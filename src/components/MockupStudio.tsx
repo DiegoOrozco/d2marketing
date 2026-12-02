@@ -812,7 +812,7 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
                 key={p.id}
                 type="button"
                 onClick={() => onSelectProduct(p.id)}
-                className={`flex items-center gap-2 whitespace-nowrap rounded-2xl px-3.5 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
+                className={`flex shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl px-3.5 py-2.5 text-xs font-semibold transition-all cursor-pointer ${
                   active
                     ? 'bg-[#0B0C0E] text-white shadow-lg shadow-black/15'
                     : 'bg-white text-[#3F4149] hover:bg-[#ECEAE4] ring-1 ring-black/8'
