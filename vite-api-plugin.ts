@@ -181,8 +181,21 @@ function createAdminSession(): string {
   return token;
 }
 
-function buildSessionCookie(token: string, maxAgeSeconds: number): string {
-  return `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAgeSeconds}`;
+function isHttpsRequest(req: { headers?: Record<string, string | string[] | undefined> }): boolean {
+  const proto = req.headers?.['x-forwarded-proto'];
+  if (typeof proto === 'string' && proto.split(',')[0].trim().toLowerCase() === 'https') {
+    return true;
+  }
+  return false;
+}
+
+function buildSessionCookie(
+  token: string,
+  maxAgeSeconds: number,
+  req?: { headers?: Record<string, string | string[] | undefined> }
+): string {
+  const secureFlag = req && isHttpsRequest(req) ? '; Secure' : '';
+  return `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAgeSeconds}${secureFlag}`;
 }
 
 function ensureDirs() {
@@ -349,16 +362,19 @@ function saveDataUrlIfNeeded(maybeDataUrl: string | undefined, prefix: string): 
   if (!match) return maybeDataUrl;
 
   const mime = match[1].toLowerCase();
-  let ext = 'bin';
+  let ext: string | null = null;
   if (mime === 'application/pdf') ext = 'pdf';
-  else if (mime === 'image/jpeg') ext = 'jpg';
+  else if (mime === 'image/jpeg' || mime === 'image/jpg') ext = 'jpg';
   else if (mime === 'image/png') ext = 'png';
   else if (mime === 'image/webp') ext = 'webp';
-  else if (mime === 'image/svg+xml') ext = 'svg';
-  else if (mime.includes('/')) ext = mime.split('/')[1].replace(/[^a-z0-9]/g, '') || 'bin';
 
+  // Strict allowlist: block SVG/HTML/arbitrary MIME uploads to prevent stored XSS
+  if (!ext) return null;
+
+  const safePrefix = (prefix || 'art').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24) || 'art';
   const buffer = Buffer.from(match[2], 'base64');
-  const filename = `${prefix}-${Date.now()}-${crypto.randomBytes(3).toString('hex')}.${ext}`;
+  if (buffer.length > 12 * 1024 * 1024) return null;
+  const filename = `${safePrefix}-${Date.now()}-${crypto.randomBytes(3).toString('hex')}.${ext}`;
   const fullPath = path.join(UPLOADS_DIR, filename);
   fs.writeFileSync(fullPath, buffer);
   return `/uploads/${filename}`;
@@ -397,13 +413,26 @@ function slugify(text: string): string {
   );
 }
 
+const MAX_BODY_BYTES = 18 * 1024 * 1024; // 18 MB hard cap
+
 function readJsonBody(req: NodeJS.ReadableStream): Promise<Record<string, unknown>> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
+    let totalBytes = 0;
+    let aborted = false;
     req.on('data', (chunk: Buffer | string) => {
-      chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+      if (aborted) return;
+      const buf = typeof chunk === 'string' ? Buffer.from(chunk) : chunk;
+      totalBytes += buf.length;
+      if (totalBytes > MAX_BODY_BYTES) {
+        aborted = true;
+        reject(new Error('PAYLOAD_TOO_LARGE'));
+        return;
+      }
+      chunks.push(buf);
     });
     req.on('end', () => {
+      if (aborted) return;
       try {
         const text = Buffer.concat(chunks).toString('utf-8');
         resolve(text ? JSON.parse(text) : {});
@@ -418,6 +447,11 @@ function readJsonBody(req: NodeJS.ReadableStream): Promise<Record<string, unknow
 export function d2ApiPlugin(): Plugin {
   const attachMiddleware = (server: ViteDevServer) => {
     server.middlewares.use(async (req, res, next) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+      res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+      res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+
       const urlObj = new URL(req.url || '/', 'http://localhost');
       const pathname = urlObj.pathname;
 
@@ -426,8 +460,17 @@ export function d2ApiPlugin(): Plugin {
         res.setHeader('Content-Type', 'application/json; charset=utf-8');
         try {
           const chunks: Buffer[] = [];
+          let pdfBytes = 0;
           await new Promise<void>((resolve, reject) => {
-            req.on('data', (c: Buffer | string) => chunks.push(typeof c === 'string' ? Buffer.from(c) : c));
+            req.on('data', (c: Buffer | string) => {
+              const buf = typeof c === 'string' ? Buffer.from(c) : c;
+              pdfBytes += buf.length;
+              if (pdfBytes > 25 * 1024 * 1024) {
+                reject(new Error('PDF_TOO_LARGE'));
+                return;
+              }
+              chunks.push(buf);
+            });
             req.on('end', () => resolve());
             req.on('error', reject);
           });
@@ -492,7 +535,7 @@ export function d2ApiPlugin(): Plugin {
 
             loginAttempts.delete(clientIp);
             const token = createAdminSession();
-            res.setHeader('Set-Cookie', buildSessionCookie(token, Math.floor(SESSION_TTL_MS / 1000)));
+            res.setHeader('Set-Cookie', buildSessionCookie(token, Math.floor(SESSION_TTL_MS / 1000), req));
             res.statusCode = 200;
             res.end(JSON.stringify({ authenticated: true }));
             return;
@@ -501,7 +544,7 @@ export function d2ApiPlugin(): Plugin {
           if (pathname === '/api/admin/logout' && req.method === 'POST') {
             const token = getSessionToken(req);
             if (token) activeSessions.delete(token);
-            res.setHeader('Set-Cookie', buildSessionCookie('', 0));
+            res.setHeader('Set-Cookie', buildSessionCookie('', 0, req));
             res.statusCode = 200;
             res.end(JSON.stringify({ authenticated: false }));
             return;
@@ -534,7 +577,7 @@ export function d2ApiPlugin(): Plugin {
             activeSessions.clear();
             if (oldToken) {
               const freshToken = createAdminSession();
-              res.setHeader('Set-Cookie', buildSessionCookie(freshToken, Math.floor(SESSION_TTL_MS / 1000)));
+              res.setHeader('Set-Cookie', buildSessionCookie(freshToken, Math.floor(SESSION_TTL_MS / 1000), req));
             }
             res.statusCode = 200;
             res.end(JSON.stringify({ ok: true }));

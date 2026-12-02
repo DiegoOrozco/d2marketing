@@ -777,7 +777,7 @@ export const StudioHangingRack: React.FC<StudioHangingRackProps> = ({
         </AnimatePresence>
 
         {/* Bottom Minimalist Product Rail Selector Pills */}
-        <div className="mt-7 flex items-center justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
+        <div className="mt-7 flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1 px-1">
           {catalog.map((p) => {
             const active = p.id === activeProduct.id;
             return (

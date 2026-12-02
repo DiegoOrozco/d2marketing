@@ -785,7 +785,7 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
     : null;
 
   return (
-    <section id="estudio-d2" className="relative mx-auto max-w-[1400px] px-4 sm:px-8 py-14 sm:py-20">
+    <section id="estudio-d2" className="relative mx-auto max-w-[1400px] overflow-x-hidden px-4 sm:px-8 py-10 sm:py-20">
       {/* Section Header */}
       <div className="mb-8 sm:mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div>
