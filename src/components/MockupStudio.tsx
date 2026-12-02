@@ -1407,19 +1407,6 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
               </div>
             </div>
           </div>
-
-          {/* Product Technical Specs Pill Bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            {product.specs.map((spec) => (
-              <div
-                key={spec}
-                className="flex items-center gap-2 rounded-2xl bg-white px-3.5 py-2.5 text-[11px] font-medium text-[#3D3F46] ring-1 ring-black/6"
-              >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF4429]" />
-                <span>{spec}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* RIGHT: Configuration, Upload, Typography Studio & Live Quote Form (5 cols) */}
