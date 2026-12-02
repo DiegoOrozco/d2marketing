@@ -140,6 +140,8 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
   const [transform, setTransform] = useState<ArtworkTransform>(DEFAULT_TRANSFORM);
   const [activeLayer, setActiveLayer] = useState<'art' | 'text'>('art');
   const [fontFilter, setFontFilter] = useState<'all' | FontGroup>('all');
+  const [garmentGender, setGarmentGender] = useState<'Hombre' | 'Mujer' | 'Unisex'>('Hombre');
+  const [garmentSize, setGarmentSize] = useState<'XS' | 'S' | 'M' | 'L' | 'XL' | '2XL' | '3XL'>('M');
 
   // PDF / File upload state
   const [uploadingFile, setUploadingFile] = useState(false);
@@ -496,9 +498,10 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
       ? ` · Texto: "${transform.customText.trim()}" (${fontLabel})`
       : '';
     const extraNote = description.trim() ? ` · ${description.trim()}` : '';
+    const garmentMeta = isGarmentType ? ` · ${garmentGender} · Talla ${garmentSize}` : '';
     const lineDesc = `${resolvedProductName} (${resolvedColorName} · ${
       technique === 'dtf' ? 'DTF HD' : 'Sublimación'
-    })${textSnippet}${extraNote}`;
+    }${garmentMeta})${textSnippet}${extraNote}`;
     const currentDesignSpec: PrintDesignSpec = {
       productId: product.id,
       productName: resolvedProductName,
@@ -557,12 +560,13 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
           artworkFileName,
           transform: { ...transform },
         };
+        const garmentMeta = isGarmentType ? ` · ${garmentGender} · Talla ${garmentSize}` : '';
         finalItems = [
           {
             id: `cart-${Date.now()}`,
             description: `${resolvedProductName} (${resolvedColorName} · ${
               technique === 'dtf' ? 'DTF HD' : 'Sublimación'
-            })${textMeta}${description.trim() ? ` · ${description.trim()}` : ''}`,
+            }${garmentMeta})${textMeta}${description.trim() ? ` · ${description.trim()}` : ''}`,
             quantity,
             unitPrice,
             unitLabel: 'Unidad',
@@ -1643,6 +1647,50 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
                 </p>
               )}
             </div>
+
+            {/* Garment Gender (Hombre / Mujer / Unisex) & Sizes (XS - 3XL) */}
+            {isGarmentType && (
+              <div className="space-y-3 pt-2 border-t border-black/6">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-[#2E3036]">Corte / Género y Talla</span>
+                  <span className="font-mono-tech text-[11px] text-[#666870]">
+                    {garmentGender} · Talla {garmentSize}
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {(['Hombre', 'Mujer', 'Unisex'] as const).map((g) => (
+                    <button
+                      key={g}
+                      type="button"
+                      onClick={() => setGarmentGender(g)}
+                      className={`rounded-xl py-2 text-xs font-bold transition-all border cursor-pointer ${
+                        garmentGender === g
+                          ? 'bg-[#0B0C0E] text-white border-[#0B0C0E] shadow-sm'
+                          : 'bg-[#F8F7F4] text-[#3F4149] border-black/8 hover:border-black/25'
+                      }`}
+                    >
+                      {g}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'] as const).map((sz) => (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => setGarmentSize(sz)}
+                      className={`min-w-[40px] rounded-xl px-2.5 py-1.5 font-mono-tech text-[11px] font-bold transition-all border cursor-pointer ${
+                        garmentSize === sz
+                          ? 'bg-[#FF4429] text-white border-[#FF4429] shadow-sm'
+                          : 'bg-[#F8F7F4] text-[#2F3137] border-black/8 hover:border-black/25'
+                      }`}
+                    >
+                      {sz}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Card 2: Upload Artwork + Full Typography Studio */}
