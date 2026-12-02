@@ -248,8 +248,12 @@ export async function renderProductMockup(params: {
   bctx.drawImage(baseImg, drawX, drawY, drawW, drawH);
 
   // Apply realistic color tint per product type
+  const isTruckerCap = product.id === 'gorra' && transform.capStyle !== 'army';
+  const isCopaBottle = product.id === 'botella' && (transform.tumblerStyle || '30oz') === 'copa';
   const shouldTint =
     color.hex.toUpperCase() !== '#FFFFFF' &&
+    !isTruckerCap &&
+    !isCopaBottle &&
     !(product.id === 'taza' && color.id.startsWith('rim-'));
 
   if (shouldTint) {
@@ -278,48 +282,33 @@ export async function renderProductMockup(params: {
       tctx.globalAlpha = 0.88;
       tctx.fillRect(drawX, drawY, drawW, drawH * 0.79);
     } else if (product.id === 'gorra') {
-      if (transform.capStyle === 'army') {
-        // Army cap is solid structured cotton twill ALL AROUND (crown + sides + visor!)
-        tctx.fillStyle = color.hex;
-        tctx.globalAlpha = color.tintOpacity ?? 0.9;
-        tctx.fillRect(drawX, drawY, drawW, drawH);
-      } else if (color.hex.toUpperCase() !== '#18191C') {
-        // Trucker Mesh cap: front panel ALWAYS stays crisp white; tint ONLY the mesh & visor!
-        bctx.save();
-        bctx.globalCompositeOperation = 'screen';
-        bctx.fillStyle = color.hex;
-        bctx.globalAlpha = 0.55;
-        // Left mesh, right mesh, and curved visor below front panel
-        bctx.fillRect(drawX, drawY, drawW * 0.21, drawH * 0.65);
-        bctx.fillRect(drawX + drawW * 0.79, drawY, drawW * 0.21, drawH * 0.65);
-        bctx.fillRect(drawX + drawW * 0.14, drawY + drawH * 0.61, drawW * 0.72, drawH * 0.24);
-        bctx.restore();
-      }
-    } else if (product.id === 'taza' && color.id === 'magic') {
+      // Army cap is solid structured cotton twill ALL AROUND (crown + sides + visor!)
       tctx.fillStyle = color.hex;
-      tctx.globalAlpha = 0.76;
+      tctx.globalAlpha = color.tintOpacity ?? 0.9;
+      tctx.fillRect(drawX, drawY, drawW, drawH);
+    } else if (product.id === 'taza' && color.id.startsWith('magic')) {
+      tctx.fillStyle = color.hex;
+      tctx.globalAlpha = color.tintOpacity ?? 0.76;
       tctx.fillRect(drawX, drawY + drawH * 0.2, drawW, drawH * 0.7);
     } else if (product.id === 'botella') {
       const bStyle = transform.tumblerStyle || '30oz';
-      if (bStyle !== 'copa') {
-        tctx.fillStyle = color.hex;
-        tctx.globalAlpha = color.tintOpacity ?? 0.9;
-        if (bStyle === 'agarradera') {
-          // 800ml handle bottle: keep black handle lid + brushed steel neck (top 29.5%) & steel base (bottom 11.5%) gleaming untouched!
-          tctx.fillRect(drawX, drawY + drawH * 0.295, drawW, drawH * 0.59);
-        } else if (bStyle === 'deportiva') {
-          // Sport steel bottle: keep black chug cap + narrow silver neck ring (top 24.5%) crisp; tint full powder-coated flask!
-          tctx.fillRect(drawX, drawY + drawH * 0.245, drawW, drawH * 0.72);
-        } else {
-          // 30oz & 20oz tumblers: keep top brushed stainless rim, clear lid, and bottom stainless ring 100% gleaming silver!
-          tctx.beginPath();
-          tctx.moveTo(drawX + drawW * 0.25, drawY + drawH * 0.165);
-          tctx.quadraticCurveTo(drawX + drawW * 0.5, drawY + drawH * 0.184, drawX + drawW * 0.75, drawY + drawH * 0.165);
-          tctx.lineTo(drawX + drawW * 0.75, drawY + drawH * 0.854);
-          tctx.quadraticCurveTo(drawX + drawW * 0.5, drawY + drawH * 0.876, drawX + drawW * 0.25, drawY + drawH * 0.854);
-          tctx.closePath();
-          tctx.fill();
-        }
+      tctx.fillStyle = color.hex;
+      tctx.globalAlpha = color.tintOpacity ?? 0.9;
+      if (bStyle === 'agarradera') {
+        // 800ml handle bottle: keep black handle lid + brushed steel neck (top 29.5%) & steel base (bottom 11.5%) gleaming untouched!
+        tctx.fillRect(drawX, drawY + drawH * 0.295, drawW, drawH * 0.59);
+      } else if (bStyle === 'deportiva') {
+        // Sport steel bottle: keep black chug cap + narrow silver neck ring (top 24.5%) crisp; tint full powder-coated flask!
+        tctx.fillRect(drawX, drawY + drawH * 0.245, drawW, drawH * 0.72);
+      } else {
+        // 30oz & 20oz tumblers: keep top brushed stainless rim, clear lid, and bottom stainless ring 100% gleaming silver!
+        tctx.beginPath();
+        tctx.moveTo(drawX + drawW * 0.25, drawY + drawH * 0.165);
+        tctx.quadraticCurveTo(drawX + drawW * 0.5, drawY + drawH * 0.184, drawX + drawW * 0.75, drawY + drawH * 0.165);
+        tctx.lineTo(drawX + drawW * 0.75, drawY + drawH * 0.854);
+        tctx.quadraticCurveTo(drawX + drawW * 0.5, drawY + drawH * 0.876, drawX + drawW * 0.25, drawY + drawH * 0.854);
+        tctx.closePath();
+        tctx.fill();
       }
     }
 
@@ -327,6 +316,36 @@ export async function renderProductMockup(params: {
     bctx.globalCompositeOperation = 'multiply';
     bctx.drawImage(tintLayer, 0, 0);
     bctx.restore();
+  }
+
+  // Pixel-accurate mesh & visor tinting for Gorra de Malla (keeps white front foam 100% pure white & ZERO background spill!)
+  if (isTruckerCap && color.hex.toUpperCase() !== '#18191C') {
+    const hexClean = color.hex.replace('#', '');
+    const tr = parseInt(hexClean.slice(0, 2), 16) || 24;
+    const tg = parseInt(hexClean.slice(2, 4), 16) || 25;
+    const tb = parseInt(hexClean.slice(4, 6), 16) || 28;
+    const rx = Math.max(0, Math.floor(drawX));
+    const ry = Math.max(0, Math.floor(drawY));
+    const rw = Math.min(W - rx, Math.ceil(drawW));
+    const rh = Math.min(H - ry, Math.ceil(drawH));
+    if (rw > 0 && rh > 0) {
+      const imgData = bctx.getImageData(rx, ry, rw, rh);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] === 0) continue; // Strictly inside cap alpha!
+        const r = d[i];
+        const g = d[i + 1];
+        const b = d[i + 2];
+        const lum = (r + g + b) / 3;
+        if (lum >= 165) continue; // Keep white front foam panel & white top button 100% untouched!
+        const w = Math.min(1, (165 - lum) / 75);
+        const shade = 0.66 + (lum / 85) * 0.56;
+        d[i] = Math.round(r * (1 - w) + Math.min(255, tr * shade) * w);
+        d[i + 1] = Math.round(g * (1 - w) + Math.min(255, tg * shade) * w);
+        d[i + 2] = Math.round(b * (1 - w) + Math.min(255, tb * shade) * w);
+      }
+      bctx.putImageData(imgData, rx, ry);
+    }
   }
 
   // Colored inner rim accent for ceramic mugs
