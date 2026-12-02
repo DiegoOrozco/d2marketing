@@ -276,14 +276,22 @@ export async function renderProductMockup(params: {
       tctx.globalAlpha = 0.88;
       tctx.fillRect(drawX, drawY, drawW, drawH * 0.79);
     } else if (product.id === 'gorra') {
-      tctx.fillStyle = color.hex;
-      tctx.globalAlpha = color.tintOpacity ?? (transform.capStyle === 'army' ? 0.9 : 0.82);
       if (transform.capStyle === 'army') {
         // Army cap is solid structured cotton twill ALL AROUND (crown + sides + visor!)
+        tctx.fillStyle = color.hex;
+        tctx.globalAlpha = color.tintOpacity ?? 0.9;
         tctx.fillRect(drawX, drawY, drawW, drawH);
-      } else {
-        // Trucker Mesh cap tints the front foam panel cleanly while preserving dark mesh/visor
-        tctx.fillRect(drawX + drawW * 0.18, drawY + drawH * 0.14, drawW * 0.64, drawH * 0.51);
+      } else if (color.hex.toUpperCase() !== '#18191C') {
+        // Trucker Mesh cap: front panel ALWAYS stays crisp white; tint ONLY the mesh & visor!
+        bctx.save();
+        bctx.globalCompositeOperation = 'screen';
+        bctx.fillStyle = color.hex;
+        bctx.globalAlpha = 0.55;
+        // Left mesh, right mesh, and curved visor below front panel
+        bctx.fillRect(drawX, drawY, drawW * 0.21, drawH * 0.65);
+        bctx.fillRect(drawX + drawW * 0.79, drawY, drawW * 0.21, drawH * 0.65);
+        bctx.fillRect(drawX + drawW * 0.14, drawY + drawH * 0.61, drawW * 0.72, drawH * 0.24);
+        bctx.restore();
       }
     } else if (product.id === 'taza' && color.id === 'magic') {
       tctx.fillStyle = color.hex;

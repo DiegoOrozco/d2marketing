@@ -940,17 +940,7 @@ function build3DCap(
   );
   visorTex.colorSpace = THREE.SRGBColorSpace;
 
-  const rearAccentHex = isArmy
-    ? new THREE.Color(bodyHex)
-    : new THREE.Color(
-        color.id === 'olive'
-          ? 0x2a3527
-          : color.id === 'navy-white' || color.id === 'navy-solid'
-            ? 0x162542
-            : color.id === 'red-army'
-              ? 0x8f1920
-              : 0x16171b
-      );
+  const rearAccentHex = new THREE.Color(bodyHex);
 
   const darkCottonMat = new THREE.MeshStandardMaterial({
     color: rearAccentHex,
@@ -962,15 +952,7 @@ function build3DCap(
 
   const visorMat = new THREE.MeshStandardMaterial({
     map: visorTex,
-    color: isArmy
-      ? 0xffffff
-      : color.id === 'olive'
-        ? 0x4b5c45
-        : color.id === 'navy-white' || color.id === 'navy-solid'
-          ? 0x3b5380
-          : color.id === 'red-army'
-            ? 0xc8232c
-            : 0xffffff,
+    color: isArmy ? 0xffffff : new THREE.Color(bodyHex),
     roughness: 0.82,
     metalness: 0.02,
     envMapIntensity: 0.26,
@@ -979,15 +961,7 @@ function build3DCap(
 
   const meshMat = new THREE.MeshStandardMaterial({
     map: rearTex,
-    color: isArmy
-      ? 0xffffff
-      : color.id === 'olive'
-        ? 0x4b5c45
-        : color.id === 'navy-white' || color.id === 'navy-solid'
-          ? 0x3b5380
-          : color.id === 'red-army'
-            ? 0xc8232c
-            : 0xffffff,
+    color: isArmy ? 0xffffff : new THREE.Color(bodyHex),
     roughness: isArmy ? 0.88 : 0.86,
     envMapIntensity: 0.26,
     side: THREE.DoubleSide,

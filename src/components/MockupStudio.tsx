@@ -32,12 +32,14 @@ import {
   Plus,
 } from 'lucide-react';
 import {
+  ARMY_CAP_COLORS,
   BOTTLE_MODELS,
   BottleModelId,
   PRODUCTS,
   ProductColorOption,
   ProductId,
   ProductSpec,
+  TRUCKER_MESH_COLORS,
   TechniqueId,
   SAMPLE_ART_PRESETS,
   WHATSAPP_NUMBER,
@@ -215,6 +217,13 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
     technique === 'sublimacion' && product.supportedTechniques.includes('dtf');
 
   const availableColors: ProductColorOption[] = React.useMemo(() => {
+    if (product.id === 'gorra') {
+      if (transform.capStyle === 'army') {
+        return isSublimationLightOnly ? [ARMY_CAP_COLORS[0]] : ARMY_CAP_COLORS;
+      }
+      // Gorra de Malla: front panel is ALWAYS white, so all mesh colors work with Sublimación & DTF!
+      return TRUCKER_MESH_COLORS;
+    }
     if (product.id === 'botella') {
       const model =
         BOTTLE_MODELS.find((m) => m.id === (transform.tumblerStyle || '30oz')) || BOTTLE_MODELS[0];
@@ -1455,12 +1464,21 @@ export const MockupStudio: React.FC<MockupStudioProps> = ({
                       <button
                         key={opt.id}
                         type="button"
-                        onClick={() =>
+                        onClick={() => {
                           setTransform((prev) => ({
                             ...prev,
                             capStyle: opt.id,
-                          }))
-                        }
+                          }));
+                          const nextPool =
+                            opt.id === 'army'
+                              ? isSublimationLightOnly
+                                ? [ARMY_CAP_COLORS[0]]
+                                : ARMY_CAP_COLORS
+                              : TRUCKER_MESH_COLORS;
+                          if (!nextPool.some((c) => c.id === colorId)) {
+                            setColorId(nextPool[0].id);
+                          }
+                        }}
                         className={`flex items-center gap-2.5 rounded-2xl p-2.5 text-left transition-all border cursor-pointer ${
                           selected
                             ? 'bg-[#0B0C0E] text-white border-[#0B0C0E] shadow-md ring-2 ring-[#FF4429]/30'

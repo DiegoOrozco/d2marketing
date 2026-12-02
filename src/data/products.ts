@@ -86,6 +86,25 @@ export const BOTTLE_MODELS: BottleModelSpec[] = [
   },
 ];
 
+export const TRUCKER_MESH_COLORS: ProductColorOption[] = [
+  { id: 'mesh-black', name: 'Frente Blanco / Malla Negra', hex: '#18191C', isDark: false, tintOpacity: 0 },
+  { id: 'mesh-navy', name: 'Frente Blanco / Malla Azul Marino', hex: '#1D2E4C', isDark: false, tintOpacity: 0 },
+  { id: 'mesh-royal', name: 'Frente Blanco / Malla Azul Rey', hex: '#1A459C', isDark: false, tintOpacity: 0 },
+  { id: 'mesh-red', name: 'Frente Blanco / Malla Roja', hex: '#C8232C', isDark: false, tintOpacity: 0 },
+  { id: 'mesh-olive', name: 'Frente Blanco / Malla Verde Militar', hex: '#394635', isDark: false, tintOpacity: 0 },
+  { id: 'mesh-fuchsia', name: 'Frente Blanco / Malla Fucsia', hex: '#C8427D', isDark: false, tintOpacity: 0 },
+  { id: 'mesh-grey', name: 'Frente Blanco / Malla Gris', hex: '#5A6068', isDark: false, tintOpacity: 0 },
+];
+
+export const ARMY_CAP_COLORS: ProductColorOption[] = [
+  { id: 'army-white', name: 'Blanca (Sublimación / DTF)', hex: '#FFFFFF', isDark: false, tintOpacity: 0 },
+  { id: 'army-black', name: 'Negro (Solo DTF)', hex: '#18191C', isDark: true, tintOpacity: 0.88 },
+  { id: 'army-red', name: 'Rojo (Solo DTF)', hex: '#C8232C', isDark: true, tintOpacity: 0.90 },
+  { id: 'army-navy', name: 'Azul Marino (Solo DTF)', hex: '#1D2E4C', isDark: true, tintOpacity: 0.88 },
+  { id: 'army-olive', name: 'Verde Militar (Solo DTF)', hex: '#394635', isDark: true, tintOpacity: 0.84 },
+  { id: 'army-grey', name: 'Gris (Solo DTF)', hex: '#545961', isDark: true, tintOpacity: 0.84 },
+];
+
 export interface PriceTier {
   minQty: number;
   unitPrice: number;

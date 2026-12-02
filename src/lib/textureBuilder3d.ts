@@ -258,6 +258,7 @@ export async function buildProduct3DTexture(params: {
 
   // 3. TRUCKER CAP FRONT FOAM PANEL TEXTURE (1024 x 768) — planar distortion-free UV!
   if (product.id === 'gorra') {
+    const isArmy = transform.capStyle === 'army';
     const W = 1024;
     const H = 768;
     const c = document.createElement('canvas');
@@ -265,11 +266,12 @@ export async function buildProduct3DTexture(params: {
     c.height = H;
     const ctx = c.getContext('2d')!;
 
-    ctx.fillStyle = color.hex || '#FFFFFF';
+    // Gorra de Malla ALWAYS has a crisp white front foam panel; Gorra Army uses the selected solid color
+    ctx.fillStyle = isArmy ? color.hex || '#FFFFFF' : '#FFFFFF';
     ctx.fillRect(0, 0, W, H);
 
     // Subtle soft foam-fabric micro-texture
-    ctx.fillStyle = color.isDark ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.018)';
+    ctx.fillStyle = isArmy && color.isDark ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.018)';
     for (let y = 0; y < H; y += 5) {
       ctx.fillRect(0, y, W, 1);
     }
