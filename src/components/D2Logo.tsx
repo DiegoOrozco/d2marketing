@@ -45,7 +45,7 @@ export const D2Logo: React.FC<D2LogoProps> = ({ variant = 'light', className = '
             isLightOnDark ? 'text-white/55' : 'text-[#666870]'
           }`}
         >
-          ATELIER · SUBLIMACIÓN &amp; DTF
+          SUBLIMACIÓN &amp; DTF
         </span>
       </div>
     </div>
